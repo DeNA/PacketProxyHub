@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import React from 'react'
+import React, {useCallback, useRef} from 'react'
 import {Pane, SplitPane} from "react-split-pane";
 import {ListOrgsView} from "./TreeView";
 import {useNavigate} from "react-router-dom";
@@ -27,18 +27,64 @@ interface Props {
     children?: React.ReactNode
 }
 
+// SplitView is re-mounted whenever the page type changes (org / project / config),
+// so keep the tree pane's scroll position outside the component.
+let savedTreeScrollTop = 0
+
 const SplitView : React.FC<Props> = ({selectedId, children}) => {
 
     const navigate = useNavigate()
     const dispatch = useDispatch()
     const width = useSelector(selectTreePaneWidth)
     const apiClient = new ApiClient()
+    const restoringRef = useRef(true)
+    const cleanupRef = useRef<() => void>(undefined)
+
+    // SplitPane renders the pane contents after mounting, and the tree may not have
+    // its final layout yet, so keep restoring the saved position while its size
+    // changes, for a short while or until the user scrolls by themselves.
+    const treeRef = useCallback((el: HTMLDivElement | null) => {
+        cleanupRef.current?.()
+        cleanupRef.current = undefined
+        if (!el) {
+            return
+        }
+        restoringRef.current = true
+        const restore = () => {
+            if (restoringRef.current) {
+                el.scrollTop = savedTreeScrollTop
+            }
+        }
+        const stopRestoring = () => { restoringRef.current = false }
+        restore()
+        const observer = new ResizeObserver(restore)
+        observer.observe(el)
+        if (el.firstElementChild) {
+            observer.observe(el.firstElementChild)
+        }
+        const timer = setTimeout(stopRestoring, 1000)
+        const events = ["wheel", "touchstart", "mousedown", "keydown"]
+        events.forEach((type) => el.addEventListener(type, stopRestoring, {passive: true}))
+        cleanupRef.current = () => {
+            observer.disconnect()
+            clearTimeout(timer)
+            events.forEach((type) => el.removeEventListener(type, stopRestoring))
+        }
+    }, [])
 
     return (
         <div style={{height:"calc(100vh - 48px)"}}>
             <SplitPane direction="horizontal" dividerClassName="tree-pane-divider" onResize={(sizes: number[]) => {dispatch(treePaneSetWidth(`${sizes[0]}px`))}} >
                 <Pane minSize="200px" size={width} maxSize="400px" >
-                    <div style={{height:"calc(100vh - 48px)",overflowY:"auto"}}>
+                    <div
+                        ref={treeRef}
+                        style={{height:"calc(100vh - 48px)",overflowY:"auto"}}
+                        onScroll={(e) => {
+                            if (!restoringRef.current) {
+                                savedTreeScrollTop = e.currentTarget.scrollTop
+                            }
+                        }}
+                    >
                         <ListOrgsView
                             selectedId={selectedId}
                             onClickOrg={async (org: Org) => {
