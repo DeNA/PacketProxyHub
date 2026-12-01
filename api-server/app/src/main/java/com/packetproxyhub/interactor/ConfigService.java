@@ -21,7 +21,7 @@ import com.packetproxyhub.entity.Configs;
 import com.packetproxyhub.entity.Id;
 import com.packetproxyhub.entity.Ids;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;

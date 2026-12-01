@@ -15,7 +15,7 @@
  */
 
 import React, {useEffect, useState} from 'react'
-import {Button, Dialog, DialogTitle, Grid, List, ListItem, TextField} from "@material-ui/core";
+import {Button, Dialog, DialogTitle, Grid, List, ListItem, TextField} from "@mui/material";
 import {Project} from "../../../../Redux";
 import ApiClient from "../../../../Common/ApiClient";
 import {useDispatch} from "react-redux";
@@ -88,11 +88,11 @@ const EditProjectDialog : React.FC<Props> = ({ open, project, onEditDone, onClos
                 </ListItem>
             </List>
             <div style={{padding:20}}>
-                <Grid container justify="center">
-                    <Grid item>
+                <Grid container sx={{justifyContent: "center"}}>
+                    <Grid>
                         <Button onClick={handleCancel} color='primary'>キャンセル</Button>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                         <Button variant="contained" onClick={handleOnEdit} color='primary'>変更する</Button>
                     </Grid>
                 </Grid>

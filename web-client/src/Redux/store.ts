@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {Action, combineReducers, configureStore, getDefaultMiddleware, ThunkAction} from '@reduxjs/toolkit';
+import {Action, combineReducers, configureStore, ThunkAction} from '@reduxjs/toolkit';
 import apiReducer from './Slice/Api'
 import treePaneReducer from './Slice/TreePane'
 import {org} from "./Slice/Org";
@@ -39,10 +39,10 @@ export const store = configureStore({
         snapshots: snapshot.reducer,
         treeOpenStates: treeOpenState.reducer,
     }),
-    middleware: [...getDefaultMiddleware()]
 });
 
 export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
 export type AppThunk<ReturnType = void> = ThunkAction<
   ReturnType,
   RootState,

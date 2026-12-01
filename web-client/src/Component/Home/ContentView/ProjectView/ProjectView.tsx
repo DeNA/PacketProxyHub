@@ -16,13 +16,13 @@
 
 import React, {useState} from "react"
 import {Project} from "../../../../Redux";
-import {IconButton, Tab, Tabs, Typography} from "@material-ui/core";
-import {Book, Delete, Edit, SettingsApplications, Star} from "@material-ui/icons";
-import {blue} from "@material-ui/core/colors";
+import {IconButton, Tab, Tabs, Typography} from "@mui/material";
+import {Book, Delete, Edit, SettingsApplications, Star} from "@mui/icons-material";
+import {blue} from "@mui/material/colors";
 import TabConfigsView from "./TabConfigsView/TabConfigsView";
 import IconText from "../../../../Common/IconText";
 import {DeleteProjectConfirmDialog, EditProjectDialog} from "../../Dialog";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import TabProjectMemoView from "./TabMemoView/TabProjectMemoView";
 
 interface Props {
@@ -35,7 +35,7 @@ const ProjectView: React.FC<Props> = ({project}) => {
     const [openEditDlgState, setOpenEditDlgState] = useState(false)
     const [openDeleteConfirmDlgState, setOpenDeleteConfirmDlgState] = useState(false)
 
-    const history = useHistory()
+    const navigate = useNavigate()
 
     return (
         <div>
@@ -82,7 +82,7 @@ const ProjectView: React.FC<Props> = ({project}) => {
                     open={openEditDlgState}
                     project={project}
                     onEditDone={(project) => {
-                        history.push(`/orgs/${project.orgId}/projects/${project.id}`)
+                        navigate(`/orgs/${project.orgId}/projects/${project.id}`)
                     }}
                     onClose={() => setOpenEditDlgState(false)}
                 />
@@ -92,7 +92,7 @@ const ProjectView: React.FC<Props> = ({project}) => {
                     open={openDeleteConfirmDlgState}
                     project={project}
                     onDeleteDone={(project) => {
-                        history.push(`/orgs/${project.orgId}`)
+                        navigate(`/orgs/${project.orgId}`)
                     }}
                     onClose={() => setOpenDeleteConfirmDlgState(false)}
                 />

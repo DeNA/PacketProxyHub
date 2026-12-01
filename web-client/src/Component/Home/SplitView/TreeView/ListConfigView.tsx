@@ -16,9 +16,9 @@
 
 import React from "react"
 import {Config} from "../../../../Redux";
-import {ListItem} from "@material-ui/core";
-import {SettingsApplications} from "@material-ui/icons";
-import {purple} from "@material-ui/core/colors";
+import {ListItemButton} from "@mui/material";
+import {SettingsApplications} from "@mui/icons-material";
+import {purple} from "@mui/material/colors";
 
 interface Props {
     selectedId: string
@@ -29,8 +29,7 @@ interface Props {
 const ListConfigView : React.FC<Props> = ({selectedId, config, onClickConfig}) => {
     return (
         <div>
-            <ListItem
-                button
+            <ListItemButton
                 selected={config.id === selectedId}
                 style={{display:"flex",justifyContent:"flex-start",alignItems:"center",width:"100%",padding:"2px 2px 0 4.8em"}}
                 onClick={() => { onClickConfig(config) }}
@@ -39,7 +38,7 @@ const ListConfigView : React.FC<Props> = ({selectedId, config, onClickConfig}) =
                 <span style={{fontSize:"14px",width:"100%",textAlign:"left",margin:"0 .2em"}}>
                         {config.name}
                 </span>
-            </ListItem>
+            </ListItemButton>
         </div>
     )
 }

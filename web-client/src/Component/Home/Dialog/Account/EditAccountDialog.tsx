@@ -15,11 +15,11 @@
  */
 
 import React, {useEffect, useState} from "react"
-import {Button, Dialog, DialogTitle, Grid, List, ListItem, Snackbar, TextField} from "@material-ui/core";
+import {Button, Dialog, DialogTitle, Grid, List, ListItem, Snackbar, TextField} from "@mui/material";
 import {useDispatch, useSelector} from "react-redux";
 import {accountsRemoveOne, accountsUpsert, selectMe, setMe} from "../../../../Redux";
 import ApiClient from "../../../../Common/ApiClient";
-import {Alert} from "@material-ui/lab";
+import {Alert} from "@mui/material";
 
 interface Props {
     open: boolean
@@ -98,11 +98,11 @@ const EditAccountDialog : React.FC<Props> = ({open, onClose}) => {
                     </ListItem>
                 </List>
                 <div style={{padding:20}}>
-                    <Grid container justify="center">
-                        <Grid item>
+                    <Grid container sx={{justifyContent: "center"}}>
+                        <Grid>
                             <Button onClick={onClose} color='primary'>キャンセル</Button>
                         </Grid>
-                        <Grid item>
+                        <Grid>
                             <Button variant="contained" onClick={handleOnSave} color='primary'>保存する</Button>
                         </Grid>
                     </Grid>

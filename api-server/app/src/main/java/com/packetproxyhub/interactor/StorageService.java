@@ -5,7 +5,7 @@ import com.packetproxyhub.entity.file.File;
 import com.packetproxyhub.entity.Id;
 import com.packetproxyhub.entity.file.MultiPartFile;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;

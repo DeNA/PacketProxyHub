@@ -15,16 +15,16 @@
  */
 
 import React from 'react';
-import ReactDOM from 'react-dom';
+import {createRoot} from 'react-dom/client';
 import './index.css';
 import {Provider} from 'react-redux';
-import {BrowserRouter as Router, Route, Switch} from "react-router-dom"
+import {BrowserRouter as Router, Route, Routes} from "react-router-dom"
 import {Auth, SignIn} from "./Component";
-import {createMuiTheme, MuiThemeProvider} from "@material-ui/core";
-import {blue} from "@material-ui/core/colors";
+import {createTheme, ThemeProvider} from "@mui/material";
+import {blue} from "@mui/material/colors";
 import {store} from "./Redux/store";
 
-const customTheme = createMuiTheme({
+const customTheme = createTheme({
     mixins: {
         toolbar: {
             minHeight: 42
@@ -33,31 +33,56 @@ const customTheme = createMuiTheme({
     palette: {
         primary: {
             main: blue[300]
+        },
+        // keep Material-UI v4's default secondary color (MUI v5+ changed it to purple)
+        secondary: {
+            light: "#ff4081",
+            main: "#f50057",
+            dark: "#c51162",
+            contrastText: "#fff"
         }
     },
-    props: {
+    components: {
         MuiCheckbox: {
-            color: "primary"
+            defaultProps: {
+                color: "primary"
+            }
+        },
+        // Material-UI v4 underlined links only on hover (MUI v5+ default is "always")
+        MuiLink: {
+            defaultProps: {
+                underline: "hover"
+            }
         },
         MuiList: {
-            dense: false
+            defaultProps: {
+                dense: false
+            }
         },
         MuiRadio: {
-            color: "primary"
+            defaultProps: {
+                color: "primary"
+            }
         },
         MuiSwitch: {
-            color: "primary"
+            defaultProps: {
+                color: "primary"
+            }
         },
         MuiTable: {
-            size: "small"
+            defaultProps: {
+                size: "small"
+            }
         },
         MuiTextField: {
-            variant: "outlined"
-            //InputProps: {
-            //    style: {
-            //        height: 38
-            //    }
-            //}
+            defaultProps: {
+                variant: "outlined"
+                //InputProps: {
+                //    style: {
+                //        height: 38
+                //    }
+                //}
+            }
         },
     },
     typography: {
@@ -68,16 +93,15 @@ const customTheme = createMuiTheme({
     }
 })
 
-ReactDOM.render(
+createRoot(document.getElementById("root")!).render(
     <Provider store={store}>
-        <MuiThemeProvider theme={customTheme}>
+        <ThemeProvider theme={customTheme}>
             <Router>
-                <Switch>
-                    <Route exact path={"/signin"} component={SignIn} />
-                    <Route path={"/"} component={Auth} />
-                </Switch>
+                <Routes>
+                    <Route path="/signin" element={<SignIn redirectPath="/" />} />
+                    <Route path="/*" element={<Auth />} />
+                </Routes>
             </Router>
-        </MuiThemeProvider>
-    </Provider>,
-    document.getElementById("root")
+        </ThemeProvider>
+    </Provider>
 )

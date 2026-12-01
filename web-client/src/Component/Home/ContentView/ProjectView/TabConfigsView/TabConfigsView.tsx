@@ -26,14 +26,14 @@ import {
     TableContainer,
     TableHead,
     TableRow
-} from "@material-ui/core";
+} from "@mui/material";
 import {Config, configsSelectors, initialConfig, Project} from "../../../../../Redux";
-import {Add, Delete, Edit, SettingsApplications} from "@material-ui/icons";
-import {blue, purple} from "@material-ui/core/colors";
+import {Add, Delete, Edit, SettingsApplications} from "@mui/icons-material";
+import {blue, purple} from "@mui/material/colors";
 import {useDispatch, useSelector} from "react-redux";
 import PHDate from "../../../../../Common/PHDate";
 import IconText from "../../../../../Common/IconText";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import AccountName from "../../../../../Common/AccountName";
 import CreateConfigDialog from "../../../Dialog/Config/CreateConfigDialog";
 import {DeleteConfigConfirmDialog, EditConfigDialog} from "../../../Dialog";
@@ -57,14 +57,14 @@ const TabConfigsView : React.FC<Props> = ({project}) => {
         return config.projectId === project.id
     })
 
-    const history = useHistory()
+    const navigate = useNavigate()
     const dispatch = useDispatch()
     const apiClient = new ApiClient()
 
     useEffect(() => {
         const configs = apiClient.fetchConfigsAndRedux(dispatch, project)
         if (configs === undefined) {
-            history.push(`/orgs/${project.orgId}/projects/${project.id}`)
+            navigate(`/orgs/${project.orgId}/projects/${project.id}`)
         }
     }, [project.id])
 
@@ -100,7 +100,7 @@ const TabConfigsView : React.FC<Props> = ({project}) => {
                                                         <Link
                                                             href="#"
                                                             color="inherit"
-                                                            onClick={() => history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)}
+                                                            onClick={() => navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)}
                                                         >
                                                             {config.name}
                                                         </Link>
@@ -155,7 +155,7 @@ const TabConfigsView : React.FC<Props> = ({project}) => {
                 open={openDeleteDlgState}
                 config={deleteConfig}
                 onError={() => {
-                    history.push(`/orgs/${project.orgId}/projects/${project.id}`)
+                    navigate(`/orgs/${project.orgId}/projects/${project.id}`)
                 }}
                 onClose={() => setOpenDeleteDlgState(false)}
             />
@@ -163,7 +163,7 @@ const TabConfigsView : React.FC<Props> = ({project}) => {
                 open={openEditDlgState}
                 config={editConfig}
                 onError={() => {
-                    history.push(`/orgs/${project.orgId}/projects/${project.id}`)
+                    navigate(`/orgs/${project.orgId}/projects/${project.id}`)
                 }}
                 onClose={() => setOpenEditDlgState(false)}
             />

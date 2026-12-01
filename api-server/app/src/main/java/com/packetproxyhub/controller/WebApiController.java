@@ -19,14 +19,14 @@ import com.google.inject.Injector;
 import com.packetproxyhub.application.App;
 import org.eclipse.jetty.server.*;
 import org.eclipse.jetty.server.handler.DefaultHandler;
-import org.eclipse.jetty.server.handler.HandlerList;
-import org.eclipse.jetty.servlet.DefaultServlet;
-import org.eclipse.jetty.servlet.FilterHolder;
-import org.eclipse.jetty.servlet.ServletContextHandler;
-import org.eclipse.jetty.servlets.CrossOriginFilter;
+import org.eclipse.jetty.server.Handler;
+import org.eclipse.jetty.ee10.servlet.DefaultServlet;
+import org.eclipse.jetty.ee10.servlet.FilterHolder;
+import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee10.servlets.CrossOriginFilter;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 
-import javax.servlet.DispatcherType;
+import jakarta.servlet.DispatcherType;
 import java.util.EnumSet;
 
 public class WebApiController {
@@ -73,8 +73,8 @@ public class WebApiController {
         return httpsConnector;
     }
 
-    private HandlerList createHandlers(Injector injector) {
-        HandlerList handlers = new HandlerList();
+    private Handler.Sequence createHandlers(Injector injector) {
+        Handler.Sequence handlers = new Handler.Sequence();
         handlers.addHandler(createServletContextHandler(injector));
         handlers.addHandler(new DefaultHandler()); // for non-context error handling
         return handlers;

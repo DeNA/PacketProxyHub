@@ -15,11 +15,11 @@
  */
 
 import React, {useState} from "react";
-import {Button, Snackbar} from "@material-ui/core";
+import {Button, Snackbar} from "@mui/material";
 import {Config, configUpdate} from "../../../../../Redux";
 import {useDispatch} from "react-redux";
 import ApiClient from "../../../../../Common/ApiClient";
-import {Alert} from "@material-ui/lab";
+import {Alert} from "@mui/material";
 import Code from "../../../../../Common/Code/Code";
 
 interface Props {

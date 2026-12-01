@@ -37,13 +37,13 @@ const Auth : React.FC = () => {
     },[signedIn, dispatch])
 
     if (!signedIn) {
-        if (process.env.NODE_ENV === "production") {
-            if (process.env.REACT_APP_SAML_IDP_URL !== undefined) {
-                window.location.assign(process.env.REACT_APP_SAML_IDP_URL)
-            } else if (process.env.REACT_APP_GOOGLE_LOGIN_CLIENT_ID !== undefined) {
+        if (import.meta.env.MODE === "production") {
+            if (import.meta.env.REACT_APP_SAML_IDP_URL !== undefined) {
+                window.location.assign(import.meta.env.REACT_APP_SAML_IDP_URL)
+            } else if (import.meta.env.REACT_APP_GOOGLE_LOGIN_CLIENT_ID !== undefined) {
                 window.location.assign("https://accounts.google.com/o/oauth2/auth?" +
-                    "client_id=" + process.env.REACT_APP_GOOGLE_LOGIN_CLIENT_ID + "&" +
-                    "redirect_uri=" + process.env.REACT_APP_API_SERVER_URL + "/login/google&" +
+                    "client_id=" + import.meta.env.REACT_APP_GOOGLE_LOGIN_CLIENT_ID + "&" +
+                    "redirect_uri=" + import.meta.env.REACT_APP_API_SERVER_URL + "/login/google&" +
                     "scope=email&" +
                     "response_type=id_token&" +
                     "approval_prompt=force&" +
@@ -61,10 +61,10 @@ const Auth : React.FC = () => {
                     <Home />
                 </div>
             )}
-            { !signedIn && process.env.NODE_ENV === "development" &&
+            { !signedIn && import.meta.env.MODE === "development" &&
                 <SignIn redirectPath={redirectPath} />
             }
-            { !signedIn && process.env.NODE_ENV === "production" &&
+            { !signedIn && import.meta.env.MODE === "production" &&
                 <div>
                     Redirecting...
                 </div>

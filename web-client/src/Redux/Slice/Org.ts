@@ -25,7 +25,6 @@ export interface Org {
 }
 
 export const orgsAdapter = createEntityAdapter<Org>({
-    selectId: (org) => org.id,
     sortComparer: (a, b) => a.name.localeCompare(b.name),
 })
 

@@ -20,8 +20,8 @@ import com.packetproxyhub.entity.*;
 import com.packetproxyhub.interactor.IOrgMemberService;
 import org.apache.commons.io.IOUtils;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 // Org OrgMembers Endpoints
 // GET    /orgs/123/members (list orgMembers)

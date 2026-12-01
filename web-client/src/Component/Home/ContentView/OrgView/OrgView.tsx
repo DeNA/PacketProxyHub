@@ -17,15 +17,15 @@
 import React, {useState} from "react"
 import {Org} from "../../../../Redux";
 import {useDispatch} from "react-redux";
-import {IconButton, Tab, Tabs, Typography} from "@material-ui/core";
-import {Book, Business, Delete, Edit, Group} from "@material-ui/icons";
-import {blue, green} from "@material-ui/core/colors";
+import {IconButton, Tab, Tabs, Typography} from "@mui/material";
+import {Book, Business, Delete, Edit, Group} from "@mui/icons-material";
+import {blue, green} from "@mui/material/colors";
 import TabProjectsView from "./TabProjectsView/TabProjectsView";
 import TabOrgMembersView from "./TabOrgMembersView/TabOrgMembersView";
 import IconText from "../../../../Common/IconText";
 import EditOrgDialog from "../../Dialog/Org/EditOrgDialog";
 import ApiClient from "../../../../Common/ApiClient";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import DeleteOrgConfirmDialog from "../../Dialog/Org/DeleteOrgConfirmDialog";
 
 interface Props {
@@ -39,20 +39,20 @@ const OrgView: React.FC<Props> = ({org}) => {
     const [openDeleteConfirmDlgState, setOpenDeleteConfirmDlgState] = useState(false)
 
     const dispatch = useDispatch()
-    const history = useHistory()
+    const navigate = useNavigate()
     const apiClient = new ApiClient()
 
     const handleOnEdit = (org: Org) : void => {
         (async () => {
             await apiClient.editOrgAndRedux(dispatch,org)
-            history.push(`/orgs/${org.id}`)
+            navigate(`/orgs/${org.id}`)
         })()
     }
 
     const handleOnDelete = (org: Org) : void => {
         (async () => {
             await apiClient.deleteOrgAndRedux(dispatch, org)
-            history.push("/")
+            navigate("/")
         })()
     }
 

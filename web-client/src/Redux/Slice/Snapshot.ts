@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {createEntityAdapter, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {createEntityAdapter, createSlice, PayloadAction, createSelector} from "@reduxjs/toolkit";
 import {RootState} from "../store";
 
 export interface Snapshot {
@@ -50,7 +50,6 @@ export const initialSnapshot = {
 }
 
 export const snapshotsAdapter = createEntityAdapter<Snapshot>({
-    selectId: (snapshot) => snapshot.id,
     sortComparer: (a, b) => a.name.localeCompare(b.name),
 })
 
@@ -91,8 +90,8 @@ export const snapshotsSelectors = snapshotsAdapter.getSelectors<RootState>(
     (state) => state.snapshots
 )
 
-export const selectSnapshotByName = (state: RootState, name : string) : Snapshot[] => {
-    const snapshots : Snapshot[] = snapshotsSelectors.selectAll(state)
-    const filtered : Snapshot[] = snapshots.filter((snapshot) => name === snapshot.name)
-    return filtered
-}
+// memoized so useSelector gets the same array reference while the inputs are unchanged
+export const selectSnapshotByName = createSelector(
+    [snapshotsSelectors.selectAll, (state: RootState, name: string) => name],
+    (snapshots: Snapshot[], name: string) : Snapshot[] => snapshots.filter((snapshot) => name === snapshot.name)
+)

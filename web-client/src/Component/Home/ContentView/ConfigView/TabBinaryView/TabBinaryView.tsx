@@ -27,19 +27,19 @@ import {
     TableContainer,
     TableHead,
     TableRow
-} from "@material-ui/core";
+} from "@mui/material";
 import {binariesSelectors, Binary, Config, initialBinary, Snapshot, snapshotsSelectors} from "../../../../../Redux";
 import {useDispatch, useSelector} from "react-redux";
 import 'easymde/dist/easymde.min.css';
-import {Alert} from "@material-ui/lab";
+import {Alert} from "@mui/material";
 import ApiClient from "../../../../../Common/ApiClient";
 import CreateBinaryDialog from "../../../Dialog/Binary/CreateBinaryDialog";
-import {Add, Android, Delete, Edit} from "@material-ui/icons";
+import {Add, Android, Delete, Edit} from "@mui/icons-material";
 import IconText from "../../../../../Common/IconText";
-import {blue, green} from "@material-ui/core/colors";
+import {blue, green} from "@mui/material/colors";
 import AccountName from "../../../../../Common/AccountName";
 import PHDate from "../../../../../Common/PHDate";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import DeleteBinaryConfirmDialog from "../../../Dialog/Binary/DeleteBinaryConfirmDialog";
 import {Apple, DeviceUnknown, Download} from "@mui/icons-material";
 import {red} from "@mui/material/colors";
@@ -61,7 +61,7 @@ const TabBinaryView : React.FC<Props> = ({config}) => {
     const [editBinary, setEditBinary] = useState<Binary>(initialBinary)
     const [openEditDlgState, setOpenEditDlgState] = useState(false)
 
-    const history = useHistory()
+    const navigate = useNavigate()
 
     const handleOnDownload = (binary:Binary) => {
         (async () => {
@@ -81,11 +81,11 @@ const TabBinaryView : React.FC<Props> = ({config}) => {
     useEffect(() => {
         const binaries = apiClient.fetchBinariesAndRedux(dispatch, config)
         if (binaries === undefined) {
-            history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
+            navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
         }
         const snapshots = apiClient.fetchSnapshotsAndRedux(dispatch, config)
         if (snapshots === undefined) {
-            history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
+            navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
         }
     }, [openEditDlgState])
 
@@ -189,7 +189,7 @@ const TabBinaryView : React.FC<Props> = ({config}) => {
                 open={openEditDlgState}
                 binary={editBinary}
                 onError={() => {
-                    history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
+                    navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
                 }}
                 onClose={() => setOpenEditDlgState(false)}
             />
@@ -197,7 +197,7 @@ const TabBinaryView : React.FC<Props> = ({config}) => {
                 open={openDeleteDlgState}
                 binary={deleteBinary}
                 onError={() => {
-                    history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
+                    navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
                 }}
                 onClose={() => setOpenDeleteDlgState(false)}
             />

@@ -15,12 +15,12 @@
  */
 
 import React, {useEffect} from "react";
-import {Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow} from "@material-ui/core";
+import {Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow} from "@mui/material";
 import {Org, Project, projectsSelectors} from "../../../../../Redux";
 import {useDispatch, useSelector} from "react-redux";
 import ProjectTableRow from "./ProjectTableRow";
 import ApiClient from "../../../../../Common/ApiClient";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 interface Props {
     org: Org
@@ -34,12 +34,12 @@ const ProjectTable : React.FC<Props> = ({org}) => {
 
     const dispatch = useDispatch()
     const apiClient = new ApiClient()
-    const history = useHistory()
+    const navigate = useNavigate()
 
     useEffect(() => {
         const projects = apiClient.fetchProjectsAndRedux(dispatch, org.id)
         if (projects === undefined) {
-            history.push(`/orgs/${org.id}`)
+            navigate(`/orgs/${org.id}`)
         }
     }, [org.id])
 

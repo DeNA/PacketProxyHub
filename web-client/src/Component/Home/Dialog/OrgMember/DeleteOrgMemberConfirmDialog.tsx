@@ -15,12 +15,12 @@
  */
 
 import React, {useState} from 'react'
-import {Button, Dialog, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar} from "@material-ui/core";
+import {Button, Dialog, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar} from "@mui/material";
 import {accountsSelectors, OrgMember, orgsSelectors} from "../../../../Redux";
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "../../../../Redux/store";
 import ApiClient from "../../../../Common/ApiClient";
-import {Alert} from "@material-ui/lab";
+import {Alert} from "@mui/material";
 
 interface Props {
     open: boolean
@@ -71,11 +71,11 @@ const DeleteOrgMemberConfirmDialog : React.FC<Props> = ({ open, orgMember, onDel
                 </DialogContentText>
             </DialogContent>
             <div style={{padding:20}}>
-                <Grid container justify="center">
-                    <Grid item>
+                <Grid container sx={{justifyContent: "center"}}>
+                    <Grid>
                         <Button style={{margin:"0 1em"}} onClick={handleClose} color='primary'>キャンセル</Button>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                         <Button style={{margin:"0 1em"}} variant="contained" onClick={() => {handleOnDelete(orgMember)}} color='primary'>削除</Button>
                     </Grid>
                 </Grid>

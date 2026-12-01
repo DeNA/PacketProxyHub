@@ -15,7 +15,7 @@
  */
 
 import React, {useEffect, useState} from 'react'
-import {Button, Dialog, DialogTitle, Grid, List, ListItem, TextField} from "@material-ui/core";
+import {Button, Dialog, DialogTitle, Grid, List, ListItem, TextField} from "@mui/material";
 import ApiClient from "../../../../Common/ApiClient";
 import {useDispatch} from "react-redux";
 import {Binary} from "../../../../Redux";
@@ -93,11 +93,11 @@ const EditBinaryDialog : React.FC<Props> = ({ open, binary, onEditDone, onError,
                 </ListItem>
             </List>
             <div style={{padding:20}}>
-                <Grid container justify="center">
-                    <Grid item>
+                <Grid container sx={{justifyContent: "center"}}>
+                    <Grid>
                         <Button onClick={handleOnCancel} color='primary'>キャンセル</Button>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                         <Button variant="contained" onClick={handleOnEdit} color='primary'>保存する</Button>
                     </Grid>
                 </Grid>

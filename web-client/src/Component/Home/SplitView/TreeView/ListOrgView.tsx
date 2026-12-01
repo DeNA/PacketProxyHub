@@ -16,9 +16,9 @@
 
 import React from "react"
 import {Config, Org, Project, projectsSelectors, treeOpenStatesSelectors, treeOpenStateUpdate} from "../../../../Redux";
-import {Collapse, IconButton, List, ListItem} from "@material-ui/core";
-import {Business, KeyboardArrowDown, KeyboardArrowRight} from "@material-ui/icons";
-import {green} from "@material-ui/core/colors";
+import {Collapse, IconButton, List, ListItemButton} from "@mui/material";
+import {Business, KeyboardArrowDown, KeyboardArrowRight} from "@mui/icons-material";
+import {green} from "@mui/material/colors";
 import ListProjectView from "./ListProjectView";
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "../../../../Redux/store";
@@ -45,8 +45,7 @@ const ListOrgView : React.FC<Props> = ({ selectedId, org, onClickOrg, onClickPro
 
     return (
         <div>
-            <ListItem
-                button
+            <ListItemButton
                 selected={org.id === selectedId}
                 style={{display:"flex",justifyContent:"flex-start",alignItems:"center",width:"100%",padding:"2px"}}
                 onClick={() => { onClickOrg(org) }}
@@ -76,7 +75,7 @@ const ListOrgView : React.FC<Props> = ({ selectedId, org, onClickOrg, onClickPro
                 }
                 <Business style={{ color:green[500] }} />
                 <span style={{fontSize:"16px",width:"100%",textAlign:"left",margin:"0 .2em"}} >{org.name}</span>
-            </ListItem>
+            </ListItemButton>
             <Collapse in={projects.length > 0 && openState }>
                 <List disablePadding>
                     {

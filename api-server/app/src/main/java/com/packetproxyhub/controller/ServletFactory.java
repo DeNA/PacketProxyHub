@@ -17,9 +17,9 @@ package com.packetproxyhub.controller;
 
 import com.google.inject.Injector;
 
-import javax.servlet.ServletContext;
-import javax.servlet.ServletContextEvent;
-import javax.servlet.ServletContextListener;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
 
 public class ServletFactory implements ServletContextListener {
     Injector injector;

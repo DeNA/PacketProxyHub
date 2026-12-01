@@ -15,9 +15,9 @@
  */
 
 import React, {useEffect, useState} from "react"
-import {Button, TextField} from "@material-ui/core";
+import {Button, TextField} from "@mui/material";
 import {isSignedIn, signIn} from "../../Redux";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 interface Props {
     redirectPath: string
@@ -25,7 +25,7 @@ interface Props {
 
 const SignIn : React.FC<Props> = ({redirectPath}) => {
 
-    const history = useHistory()
+    const navigate = useNavigate()
 
     const [name, setName] = useState("")
     const [mail, setMail] = useState("")
@@ -33,9 +33,9 @@ const SignIn : React.FC<Props> = ({redirectPath}) => {
 
     useEffect(() => {
         if (signedIn) {
-            history.push(redirectPath)
+            navigate(redirectPath)
         }
-    }, [signedIn, history, redirectPath])
+    }, [signedIn, navigate, redirectPath])
 
     const handleOnChangeName = (event: React.ChangeEvent<HTMLInputElement>) => {
         setName(event.currentTarget.value)
@@ -48,13 +48,13 @@ const SignIn : React.FC<Props> = ({redirectPath}) => {
     const handleSignIn = (name: string, mail: string) => {
         (async() => {
             await signIn({name, mail})
-            history.push(redirectPath)
+            navigate(redirectPath)
         })()
     }
 
     const googleLogin = () => {
         window.location.assign("https://accounts.google.com/o/oauth2/auth?" +
-            "client_id=" + process.env.REACT_APP_GOOGLE_LOGIN_CLIENT_ID + "&" +
+            "client_id=" + import.meta.env.REACT_APP_GOOGLE_LOGIN_CLIENT_ID + "&" +
             "redirect_uri=http://localhost:1234/login/google&" +
             "scope=email&" +
             "response_type=id_token&" +

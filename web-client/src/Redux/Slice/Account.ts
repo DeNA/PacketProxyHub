@@ -32,7 +32,6 @@ export const initialAccount : Account = {
 }
 
 export const accountsAdapter = createEntityAdapter<Account>({
-    selectId: (account) => account.id,
     sortComparer: (a, b) => a.name.localeCompare(b.name),
 })
 

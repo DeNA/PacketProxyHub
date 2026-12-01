@@ -15,10 +15,10 @@
  */
 
 import React, {useState} from "react";
-import {Button, Snackbar} from "@material-ui/core";
+import {Button, Snackbar} from "@mui/material";
 import {Config, configUpdate, selectPacketProxyAccessToken} from "../../../../../Redux";
 import {useDispatch, useSelector} from "react-redux";
-import {Alert} from "@material-ui/lab";
+import {Alert} from "@mui/material";
 import PacketProxyClient from "../../../../../Common/PacketProxyClient";
 import Code from "../../../../../Common/Code/Code"
 import ApiClient from "../../../../../Common/ApiClient";

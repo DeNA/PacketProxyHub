@@ -16,7 +16,7 @@
 
 import {CodeSnippet} from "../../../../../Common/Code/Code";
 import React from "react";
-import {Dialog, Divider, Typography} from "@material-ui/core";
+import {Dialog, Divider, Typography} from "@mui/material";
 
 interface SnapshotHelpDialogProps {
     open: boolean

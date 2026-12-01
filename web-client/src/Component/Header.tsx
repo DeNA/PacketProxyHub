@@ -15,17 +15,17 @@
  */
 
 import React, {useState} from "react"
-import {AppBar, Button, Link, Toolbar, Typography} from "@material-ui/core";
-import {ExitToApp} from "@material-ui/icons";
+import {AppBar, Button, Link, Toolbar, Typography} from "@mui/material";
+import {ExitToApp} from "@mui/icons-material";
 import {useDispatch, useSelector} from "react-redux";
 import {resetRedux, selectMe, signOut} from "../Redux";
 import {EditAccountDialog} from "./Home/Dialog";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 
 const Header : React.FC = () => {
 
     const dispatch = useDispatch()
-    const history = useHistory()
+    const navigate = useNavigate()
     const me = useSelector(selectMe)
 
     const [openDlgState, setOpenDlgState] = useState(false)
@@ -48,8 +48,8 @@ const Header : React.FC = () => {
                             endIcon={<ExitToApp />}
                             onClick={async () => {
                                 await signOut()
-                                dispatch(resetRedux)
-                                history.push("/")
+                                resetRedux(dispatch)
+                                navigate("/")
                             }}
                         >
                             Logout

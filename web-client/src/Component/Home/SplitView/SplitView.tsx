@@ -15,59 +15,60 @@
  */
 
 import React from 'react'
-import SplitPane from "react-split-pane";
+import {Pane, SplitPane} from "react-split-pane";
 import {ListOrgsView} from "./TreeView";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {Config, Org, Project, selectTreePaneWidth, treePaneSetWidth} from "../../../Redux";
 import {useDispatch, useSelector} from "react-redux";
 import ApiClient from "../../../Common/ApiClient";
 
-var Pane = require("react-split-pane/lib/Pane");
-
 interface Props {
     selectedId: string
+    children?: React.ReactNode
 }
 
 const SplitView : React.FC<Props> = ({selectedId, children}) => {
 
-    const history = useHistory()
+    const navigate = useNavigate()
     const dispatch = useDispatch()
     const width = useSelector(selectTreePaneWidth)
     const apiClient = new ApiClient()
 
     return (
-        <div>
-            <SplitPane onChange={(size: any) => {dispatch(treePaneSetWidth(size[0]))}} >
+        <div style={{height:"calc(100vh - 48px)"}}>
+            <SplitPane direction="horizontal" dividerClassName="tree-pane-divider" onResize={(sizes: number[]) => {dispatch(treePaneSetWidth(`${sizes[0]}px`))}} >
                 <Pane minSize="200px" size={width} maxSize="400px" >
                     <div style={{height:"calc(100vh - 48px)",overflowY:"auto"}}>
                         <ListOrgsView
                             selectedId={selectedId}
                             onClickOrg={async (org: Org) => {
                                 await apiClient.fetchOrgsAndRedux(dispatch)
-                                history.push(`/${encodeURIComponent(org.name)}`)
+                                navigate(`/${encodeURIComponent(org.name)}`)
                             }}
                             onClickProject={async (org:Org, project: Project) => {
                                 const ret = await apiClient.fetchProjectsAndRedux(dispatch, org.id)
                                 if (ret === undefined) {
-                                    history.push(`/`)
+                                    navigate(`/`)
                                 } else {
-                                    history.push(`/${encodeURIComponent(org.name)}/${encodeURIComponent(project.name)}`)
+                                    navigate(`/${encodeURIComponent(org.name)}/${encodeURIComponent(project.name)}`)
                                 }
                             }}
                             onClickConfig={async (org:Org, project:Project, config: Config) => {
                                 const ret = await apiClient.fetchConfigsAndRedux(dispatch, project)
                                 if (ret === undefined) {
-                                    history.push(`/${encodeURIComponent(org.name)}`)
+                                    navigate(`/${encodeURIComponent(org.name)}`)
                                 } else {
-                                    history.push(`/${encodeURIComponent(org.name)}/${encodeURIComponent(project.name)}/${encodeURIComponent(config.name)}`)
+                                    navigate(`/${encodeURIComponent(org.name)}/${encodeURIComponent(project.name)}/${encodeURIComponent(config.name)}`)
                                 }
                             }}
                         />
                     </div>
                 </Pane>
+                <Pane>
                 <div style={{height:"calc(100vh - 48px)",overflow:"auto"}}>
                     { children }
                 </div>
+                </Pane>
             </SplitPane>
         </div>
     )

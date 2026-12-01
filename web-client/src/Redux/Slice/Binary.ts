@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {createEntityAdapter, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {createEntityAdapter, createSlice, PayloadAction, createSelector} from "@reduxjs/toolkit";
 import {RootState} from "../store";
 
 export interface Binary {
@@ -42,7 +42,6 @@ export const initialBinary = {
 }
 
 export const binariesAdapter = createEntityAdapter<Binary>({
-    selectId: (binary) => binary.id,
     sortComparer: (a, b) => a.name.localeCompare(b.name),
 })
 
@@ -83,8 +82,8 @@ export const binariesSelectors = binariesAdapter.getSelectors<RootState>(
     (state) => state.binaries
 )
 
-export const selectBinaryByName = (state: RootState, name : string) : Binary[] => {
-    const binaries : Binary[] = binariesSelectors.selectAll(state)
-    const filtered : Binary[] = binaries.filter((binary) => name === binary.name)
-    return filtered
-}
+// memoized so useSelector gets the same array reference while the inputs are unchanged
+export const selectBinaryByName = createSelector(
+    [binariesSelectors.selectAll, (state: RootState, name: string) => name],
+    (binaries: Binary[], name: string) : Binary[] => binaries.filter((binary) => name === binary.name)
+)

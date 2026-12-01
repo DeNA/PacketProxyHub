@@ -15,7 +15,7 @@
  */
 
 import React from 'react'
-import {Button, Dialog, DialogContent, DialogContentText, DialogTitle, Grid} from "@material-ui/core";
+import {Button, Dialog, DialogContent, DialogContentText, DialogTitle, Grid} from "@mui/material";
 import {Project} from "../../../../Redux";
 import ApiClient from "../../../../Common/ApiClient";
 import {useDispatch} from "react-redux";
@@ -53,11 +53,11 @@ const DeleteProjectConfirmDialog : React.FC<Props> = ({ open, project, onDeleteD
                 </DialogContentText>
             </DialogContent>
             <div style={{padding:20}}>
-                <Grid container justify="center">
-                    <Grid item>
+                <Grid container sx={{justifyContent: "center"}}>
+                    <Grid>
                         <Button style={{margin:"0 1em"}} onClick={handleClose} color='primary'>キャンセル</Button>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                         <Button style={{margin:"0 1em"}} variant="contained" onClick={handleOnDelete} color='primary'>削除</Button>
                     </Grid>
                 </Grid>

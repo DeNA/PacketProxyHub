@@ -20,8 +20,8 @@ import com.packetproxyhub.entity.Id;
 import com.packetproxyhub.entity.Resource;
 import com.packetproxyhub.interactor.IResourceService;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.sql.SQLException;
 
 // GET /all (get all resources)

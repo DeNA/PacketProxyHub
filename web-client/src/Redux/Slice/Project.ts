@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {createEntityAdapter, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {createEntityAdapter, createSlice, PayloadAction, createSelector} from "@reduxjs/toolkit";
 import {RootState} from "../store";
 
 export interface Project {
@@ -37,7 +37,6 @@ export const initialProject = {
 }
 
 export const projectsAdapter = createEntityAdapter<Project>({
-    selectId: (project) => project.id,
     sortComparer: (a, b) => a.name.localeCompare(b.name),
 })
 
@@ -78,7 +77,8 @@ export const projectsSelectors = projectsAdapter.getSelectors<RootState>(
     (state) => state.projects
 )
 
-export const selectProjectByName = (state: RootState, name : string) : Project[] => {
-    const projects : Project[] = projectsSelectors.selectAll(state)
-    return projects.filter((project) => name === project.name)
-}
+// memoized so useSelector gets the same array reference while the inputs are unchanged
+export const selectProjectByName = createSelector(
+    [projectsSelectors.selectAll, (state: RootState, name: string) => name],
+    (projects: Project[], name: string) : Project[] => projects.filter((project) => name === project.name)
+)

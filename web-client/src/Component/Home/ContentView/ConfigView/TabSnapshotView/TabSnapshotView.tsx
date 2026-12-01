@@ -27,18 +27,18 @@ import {
     TableContainer,
     TableHead,
     TableRow
-} from "@material-ui/core";
+} from "@mui/material";
 import {Config, initialSnapshot, Snapshot, snapshotsSelectors} from "../../../../../Redux";
 import {useDispatch, useSelector} from "react-redux";
 import 'easymde/dist/easymde.min.css';
-import {Alert} from "@material-ui/lab";
+import {Alert} from "@mui/material";
 import ApiClient from "../../../../../Common/ApiClient";
 import CreateSnapshotDialog from "../../../Dialog/Snapshot/CreateSnapshotDialog";
-import {Add, Delete, Edit, Help} from "@material-ui/icons";
-import {blue, green, grey} from "@material-ui/core/colors";
+import {Add, Delete, Edit, Help} from "@mui/icons-material";
+import {blue, green, grey} from "@mui/material/colors";
 import AccountName from "../../../../../Common/AccountName";
 import PHDate from "../../../../../Common/PHDate";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import DeleteSnapshotConfirmDialog from "../../../Dialog/Snapshot/DeleteSnapshotConfirmDialog";
 import {Download} from "@mui/icons-material";
 import EditSnapshotDialog from "../../../Dialog/Snapshot/EditSnapshotDialog";
@@ -72,7 +72,7 @@ const TabSnapshotView : React.FC<Props> = ({config}) => {
         setOpenHelp(false)
     }
 
-    const history = useHistory()
+    const navigate = useNavigate()
 
     const handleOnDownload = (snapshot:Snapshot) => {
         (async () => {
@@ -89,7 +89,7 @@ const TabSnapshotView : React.FC<Props> = ({config}) => {
         (async () => {
             const snapshots = await apiClient.fetchSnapshotsAndRedux(dispatch, config)
             if (snapshots === undefined) {
-                history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
+                navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
             }
         })()
     }, [openEditDlgState])
@@ -205,7 +205,7 @@ const TabSnapshotView : React.FC<Props> = ({config}) => {
                 open={openEditDlgState}
                 snapshot={editSnapshot}
                 onError={() => {
-                    history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
+                    navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
                 }}
                 onClose={() => setOpenEditDlgState(false)}
             />
@@ -213,7 +213,7 @@ const TabSnapshotView : React.FC<Props> = ({config}) => {
                 open={openDeleteDlgState}
                 snapshot={deleteSnapshot}
                 onError={() => {
-                    history.push(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
+                    navigate(`/orgs/${config.orgId}/projects/${config.projectId}/configs/${config.id}`)
                 }}
                 onClose={() => setOpenDeleteDlgState(false)}
             />

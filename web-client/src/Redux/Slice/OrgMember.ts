@@ -32,7 +32,6 @@ export const initialOrgMember = {
 }
 
 export const orgMembersAdapter = createEntityAdapter<OrgMember>({
-    selectId: (orgMember) => orgMember.id,
     sortComparer: (a, b) => a.id.localeCompare(b.id),
 })
 

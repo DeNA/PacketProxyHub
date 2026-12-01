@@ -15,15 +15,15 @@
  */
 
 import React, {useState} from "react";
-import {IconButton, Link, TableCell, TableRow} from "@material-ui/core";
+import {IconButton, Link, TableCell, TableRow} from "@mui/material";
 import {Project} from "../../../../../Redux";
-import {Book, Delete, Edit} from "@material-ui/icons";
+import {Book, Delete, Edit} from "@mui/icons-material";
 import PHDate from "../../../../../Common/PHDate";
 import IconText from "../../../../../Common/IconText";
 import DeleteProjectConfirmDialog from "../../../Dialog/Project/DeleteProjectConfirmDialog";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {EditProjectDialog} from "../../../Dialog";
-import {blue} from "@material-ui/core/colors";
+import {blue} from "@mui/material/colors";
 
 interface Props {
     project: Project
@@ -34,7 +34,7 @@ const ContentOrgProjectsView : React.FC<Props> = ({project}) => {
     const [openEditDlgState, setOpenEditDlgState] = useState(false)
     const [openDeleteDlgState, setOpenDeleteDlgState] = useState(false)
 
-    const history = useHistory()
+    const navigate = useNavigate()
 
     return (
         <TableRow key={project.id}>
@@ -46,7 +46,7 @@ const ContentOrgProjectsView : React.FC<Props> = ({project}) => {
                             color="inherit"
                             href="#"
                             onClick={() => {
-                                history.push(`/orgs/${project.orgId}/projects/${project.id}`)
+                                navigate(`/orgs/${project.orgId}/projects/${project.id}`)
                             }}
                         >
                             {project && project.name}

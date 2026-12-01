@@ -15,13 +15,13 @@
  */
 
 import React, {useState} from "react";
-import {IconButton, Link, TableCell, TableRow} from "@material-ui/core";
-import {Delete, Edit, Mail, Person} from "@material-ui/icons";
+import {IconButton, Link, TableCell, TableRow} from "@mui/material";
+import {Delete, Edit, Mail, Person} from "@mui/icons-material";
 import {OrgMember} from "../../../../../Redux";
 import AccountName from "./AccountName";
 import AccountMail from "./AccountMail";
 import IconText from "../../../../../Common/IconText";
-import {blue} from "@material-ui/core/colors";
+import {blue} from "@mui/material/colors";
 import {DeleteOrgMemberConfirmDialog} from "../../../Dialog";
 import EditOrgMemberDialog from "../../../Dialog/OrgMember/EditOrgMemberDialog";
 

@@ -16,13 +16,11 @@
 package com.packetproxyhub.application;
 
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.client.api.ContentResponse;
-import org.eclipse.jetty.client.api.Request;
-import org.eclipse.jetty.client.util.BytesContentProvider;
-import org.eclipse.jetty.client.util.StringContentProvider;
+import org.eclipse.jetty.client.ContentResponse;
+import org.eclipse.jetty.client.Request;
+import org.eclipse.jetty.client.BytesRequestContent;
 import org.eclipse.jetty.http.HttpMethod;
 import org.eclipse.jetty.http.HttpStatus;
-import org.eclipse.jetty.util.HttpCookieStore;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
@@ -30,12 +28,10 @@ import java.util.Map;
 public class ApiClient {
 
     private HttpClient client;
-    private HttpCookieStore cookieStore = new HttpCookieStore();
     private String baseUri = "http://localhost:1234";
 
     public ApiClient() throws Exception {
         client = new HttpClient();
-        client.setCookieStore(cookieStore);
         client.start();
     }
 
@@ -86,8 +82,8 @@ public class ApiClient {
 
     public byte[] sendRequest(Request request, Map<String,String> params, byte[] body) throws Exception {
         if (body != null) {
-            request.content(new BytesContentProvider(body));
-            request.header("Content-Type", "application/json");
+            request.body(new BytesRequestContent(body));
+            request.headers(h -> h.put("Content-Type", "application/json"));
         }
         if (params != null) {
             for (var param : params.entrySet()) {

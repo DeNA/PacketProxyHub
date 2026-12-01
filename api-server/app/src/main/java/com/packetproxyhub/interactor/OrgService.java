@@ -18,7 +18,7 @@ package com.packetproxyhub.interactor;
 import com.packetproxyhub.entity.AccessChecker.AccessChecker;
 import com.packetproxyhub.entity.*;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.Set;
 import java.util.stream.Collectors;
 

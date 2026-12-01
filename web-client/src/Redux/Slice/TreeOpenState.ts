@@ -28,7 +28,6 @@ export const initialTreeOpenState = {
 }
 
 export const treeOpenStatesAdapter = createEntityAdapter<TreeOpenState>({
-    selectId: (treeOpenState) => treeOpenState.id,
     sortComparer: (a, b) => a.id.localeCompare(b.id),
 })
 

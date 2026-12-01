@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import {createEntityAdapter, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {createEntityAdapter, createSlice, PayloadAction, createSelector} from "@reduxjs/toolkit";
 import {RootState} from "../store";
 
 export interface Config {
@@ -46,7 +46,6 @@ export const initialConfig = {
 }
 
 export const configsAdapter = createEntityAdapter<Config>({
-    selectId: (config) => config.id,
     sortComparer: (a, b) => a.name.localeCompare(b.name),
 })
 
@@ -87,8 +86,8 @@ export const configsSelectors = configsAdapter.getSelectors<RootState>(
     (state) => state.configs
 )
 
-export const selectConfigByName = (state: RootState, name : string) : Config[] => {
-    const configs : Config[] = configsSelectors.selectAll(state)
-    const filtered : Config[] = configs.filter((config) => name === config.name)
-    return filtered
-}
+// memoized so useSelector gets the same array reference while the inputs are unchanged
+export const selectConfigByName = createSelector(
+    [configsSelectors.selectAll, (state: RootState, name: string) => name],
+    (configs: Config[], name: string) : Config[] => configs.filter((config) => name === config.name)
+)

@@ -15,7 +15,7 @@
  */
 
 import React, {useEffect, useState} from "react"
-import {Divider, List, ListItem, TextField} from "@material-ui/core";
+import {Divider, List, ListItemButton, TextField} from "@mui/material";
 
 interface Props {
     label: string
@@ -65,9 +65,9 @@ const SearchableList : React.FC<Props> = ({label, items, value, onMatched, onUnm
                             <List style={{padding:"0",margin:"0",maxHeight:"100px",overflowY:"auto"}}>
                                 { itemCands.map(itemCand =>
                                     <div>
-                                        <ListItem button onClick={() => handleOnSelected(itemCand)}>
+                                        <ListItemButton onClick={() => handleOnSelected(itemCand)}>
                                             {itemCand}
-                                        </ListItem>
+                                        </ListItemButton>
                                         <Divider />
                                     </div>
                                 )}

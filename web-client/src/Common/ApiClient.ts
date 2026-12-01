@@ -53,9 +53,9 @@ import {resizeFile} from "./Preview";
 class ApiClient {
 
     static getApiServer = () : string|undefined => {
-        return process.env.NODE_ENV === "development"
+        return import.meta.env.MODE === "development"
             ? "http://localhost:1234"
-            : process.env.REACT_APP_API_SERVER_URL
+            : import.meta.env.REACT_APP_API_SERVER_URL
     }
 
     // Resource

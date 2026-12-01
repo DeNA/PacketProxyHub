@@ -17,11 +17,11 @@
 import React from "react"
 import {Controlled as CodeMirror} from "react-codemirror2";
 
-require('codemirror/lib/codemirror.css');
-require('codemirror/theme/material.css');
-require('codemirror/mode/javascript/javascript');
-require('codemirror/mode/shell/shell');
-require('./CodeMirror.css')
+import 'codemirror/lib/codemirror.css';
+import 'codemirror/theme/material.css';
+import 'codemirror/mode/javascript/javascript';
+import 'codemirror/mode/shell/shell';
+import './CodeMirror.css';
 
 interface Props {
     value: string
@@ -34,6 +34,8 @@ const Code : React.FC<Props> = ({value, mode, onChange}) => {
         <CodeMirror
             editorDidMount={editor => {
                 editor.setSize("100%", "auto")
+                // the editor is measured before layout settles (height becomes 0), so re-measure after mount
+                requestAnimationFrame(() => editor.refresh())
             }}
             value={value}
             options={{
@@ -55,6 +57,8 @@ export const CodeSnippet : React.FC<CodeSnippetProps> = ({value, mode}) => {
         <CodeMirror
             editorDidMount={editor => {
                 editor.setSize("auto", "auto")
+                // the editor is measured before layout settles (height becomes 0), so re-measure after mount
+                requestAnimationFrame(() => editor.refresh())
                 editor.isReadOnly()
             }}
             value={value}

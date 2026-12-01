@@ -16,10 +16,10 @@
 
 import React, {useState} from "react"
 import {Config, Org, orgsSelectors, Project} from "../../../../Redux";
-import {Button, List} from "@material-ui/core";
-import {Add} from "@material-ui/icons";
+import {Button, List} from "@mui/material";
+import {Add} from "@mui/icons-material";
 import ListOrgView from "./ListOrgView";
-import {green} from "@material-ui/core/colors";
+import {green} from "@mui/material/colors";
 import ApiClient from "../../../../Common/ApiClient";
 import {useDispatch, useSelector} from "react-redux";
 import CreateOrgDialog, {CreateOrgArg} from "../../Dialog/Org/CreateOrgDialog";

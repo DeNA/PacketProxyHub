@@ -28,11 +28,11 @@ import {
     Select,
     Snackbar,
     TextField
-} from "@material-ui/core";
+} from "@mui/material";
 import {accountsSelectors, OrgMember} from "../../../../Redux";
 import ApiClient from "../../../../Common/ApiClient";
 import {useDispatch, useSelector} from "react-redux";
-import {Alert} from "@material-ui/lab";
+import {Alert, SelectChangeEvent} from "@mui/material";
 
 interface Props {
     open: boolean
@@ -66,7 +66,7 @@ const EditOrgMemberDialog : React.FC<Props> = ({ open, orgMember, onEditDone, on
         })()
     }
 
-    const handleOnChangeRole = (event: React.ChangeEvent<{ value: unknown }>) => {
+    const handleOnChangeRole = (event: SelectChangeEvent) => {
         setRole(event.target.value as string);
     }
 
@@ -99,11 +99,11 @@ const EditOrgMemberDialog : React.FC<Props> = ({ open, orgMember, onEditDone, on
                 </ListItem>
             </List>
             <div style={{padding:20}}>
-                <Grid container justify="center">
-                    <Grid item>
+                <Grid container sx={{justifyContent: "center"}}>
+                    <Grid>
                         <Button onClick={handleOnCancel} color='primary'>キャンセル</Button>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                         <Button variant="contained" onClick={handleOnEdit} color='primary'>保存する</Button>
                     </Grid>
                 </Grid>

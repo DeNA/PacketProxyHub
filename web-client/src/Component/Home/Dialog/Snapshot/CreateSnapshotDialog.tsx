@@ -15,11 +15,10 @@
  */
 
 import React, {useEffect, useState} from 'react'
-import {Button, Dialog, DialogTitle, Grid, List, ListItem, TextField} from "@material-ui/core"
-import {CloudUpload} from "@material-ui/icons"
-import Alert from "@material-ui/lab/Alert"
+import {Button, Dialog, DialogTitle, Grid, List, ListItem, TextField} from "@mui/material"
+import {CloudUpload} from "@mui/icons-material"
+import Alert from "@mui/material/Alert"
 import {Send, UploadFile} from "@mui/icons-material"
-import {LoadingButton} from "@mui/lab"
 import {Config, Snapshot} from "../../../../Redux"
 import ApiClient from "../../../../Common/ApiClient"
 import {useDispatch} from "react-redux"
@@ -180,12 +179,12 @@ const CreateSnapshotDialog : React.FC<Props> = ({ open, config, onCreateDone, on
                 </ListItem>
             </List>
             <div style={{padding:20}}>
-                <Grid container justify="center">
-                    <Grid item>
+                <Grid container sx={{justifyContent: "center"}}>
+                    <Grid>
                         <Button onClick={handleOnCancel} color='primary'>キャンセル</Button>
                     </Grid>
-                    <Grid item>
-                        <LoadingButton
+                    <Grid>
+                        <Button
                             variant="contained"
                             disabled={!uploadFile}
                             loading={loading}
@@ -195,7 +194,7 @@ const CreateSnapshotDialog : React.FC<Props> = ({ open, config, onCreateDone, on
                             color='primary'
                         >
                             { loadingText }
-                        </LoadingButton>
+                        </Button>
                     </Grid>
                 </Grid>
             </div>

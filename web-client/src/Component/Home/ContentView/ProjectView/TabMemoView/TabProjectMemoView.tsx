@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-import React, {useState} from "react";
-import {Button, Snackbar} from "@material-ui/core";
+import React, {useCallback, useMemo, useState} from "react";
+import {Button, Snackbar} from "@mui/material";
 import {Project, projectsUpdate} from "../../../../../Redux";
 import {useDispatch} from "react-redux";
 import SimpleMDEEditor from "react-simplemde-editor";
 import 'easymde/dist/easymde.min.css';
-import {Alert} from "@material-ui/lab";
+import {Alert} from "@mui/material";
 import ApiClient from "../../../../../Common/ApiClient";
 import EasyMDE from "easymde"
 
@@ -34,6 +34,14 @@ const TabProjectMemoView : React.FC<Props> = ({project}) => {
 ${project.description}`
 
     const dispatch = useDispatch()
+
+    // react-simplemde-editor v5 recreates the editor when these references change, so keep them stable
+    const mdeOptions = useMemo<EasyMDE.Options>(() => ({minHeight:"500px",maxHeight:"auto"}), [])
+    const getMdeInstance = useCallback((instance: EasyMDE) => {
+        if (!instance.isPreviewActive()) {
+            EasyMDE.togglePreview(instance)
+        }
+    }, [])
     const [openState, setOpenState] = useState(false)
 
     const handleOnChange = (value: string) => {
@@ -57,10 +65,10 @@ ${project.description}`
             </div>
             <div style={{margin:"1em 0"}}>
                 <SimpleMDEEditor
-                    getMdeInstance={(instance) => EasyMDE.togglePreview(instance) }
+                    getMdeInstance={getMdeInstance}
                     onChange={handleOnChange}
                     value={project.content.length > 0 ? project.content : template}
-                    options={{minHeight:"500px",maxHeight:"auto"}}
+                    options={mdeOptions}
                 />
             </div>
             <Snackbar anchorOrigin={{vertical:"top",horizontal:"center"}} open={openState} autoHideDuration={2000} onClose={() => {setOpenState(false)}}>

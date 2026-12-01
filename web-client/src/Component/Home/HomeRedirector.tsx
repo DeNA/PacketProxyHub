@@ -15,7 +15,7 @@
  */
 
 import React from "react"
-import {Redirect} from "react-router-dom";
+import {Navigate} from "react-router-dom";
 import {useSelector} from "react-redux";
 import {configsSelectors, orgsSelectors, projectsSelectors} from "../../Redux";
 import {RootState} from "../../Redux/store";
@@ -53,7 +53,7 @@ const HomeRedirector : React.FC<Props> = ({orgId, projectId= "", configId = "", 
         path = `${path}/${encodeURIComponent(configTabName)}`
 
     return (
-        <Redirect to={path} />
+        <Navigate to={path} replace />
     )
 }
 

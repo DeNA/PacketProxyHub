@@ -23,8 +23,8 @@ import com.packetproxyhub.entity.Orgs;
 import com.packetproxyhub.interactor.IOrgService;
 import org.apache.commons.io.IOUtils;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 // Orgs Endpoints
 // GET    /orgs (list orgs)

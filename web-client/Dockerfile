@@ -1,11 +1,11 @@
-FROM node:16-bullseye as build-stage
+FROM node:24-bookworm AS build-stage
 
 WORKDIR /root
 COPY . .
-RUN yarn install && yarn build
+RUN npm ci && npm run build
 
 
-FROM nginx as production-stage
+FROM nginx AS production-stage
 
 ENV LANG C.UTF-8
 RUN ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime

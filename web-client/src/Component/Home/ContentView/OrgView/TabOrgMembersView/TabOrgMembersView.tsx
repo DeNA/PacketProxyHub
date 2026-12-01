@@ -15,8 +15,8 @@
  */
 
 import React, {useState} from "react";
-import {Button} from "@material-ui/core";
-import {Add} from "@material-ui/icons";
+import {Button} from "@mui/material";
+import {Add} from "@mui/icons-material";
 import {Account, Org} from "../../../../../Redux";
 import CreateOrgMemberDialog from "../../../Dialog/OrgMember/CreateOrgMemberDialog";
 import {useDispatch} from "react-redux";

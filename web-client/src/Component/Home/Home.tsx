@@ -15,7 +15,7 @@
  */
 
 import React, {useEffect} from "react"
-import {Route, Switch} from "react-router-dom";
+import {Route, Routes, useParams} from "react-router-dom";
 import {useDispatch} from "react-redux";
 import SplitView from "./SplitView/SplitView";
 import HomeOrg from "./HomeOrg";
@@ -24,6 +24,41 @@ import HomeConfig from "./HomeConfig";
 import HomeRedirector from "./HomeRedirector";
 import {RootView} from "./ContentView";
 import ApiClient from "../../Common/ApiClient";
+
+// react-router v6+ returns already-decoded params from useParams()
+const RedirectorRoute : React.FC = () => {
+    const {orgId = "", projectId, configId, configTabName} = useParams()
+    return (
+        <HomeRedirector
+            orgId={orgId}
+            projectId={projectId}
+            configId={configId}
+            configTabName={configTabName}
+        />
+    )
+}
+
+const OrgRoute : React.FC = () => {
+    const {orgName = ""} = useParams()
+    return <HomeOrg orgName={orgName}/>
+}
+
+const ProjectRoute : React.FC = () => {
+    const {orgName = "", projectName = ""} = useParams()
+    return <HomeProject orgName={orgName} projectName={projectName}/>
+}
+
+const ConfigRoute : React.FC = () => {
+    const {orgName = "", projectName = "", configName = "", configTabName} = useParams()
+    return (
+        <HomeConfig
+            orgName={orgName}
+            projectName={projectName}
+            configName={configName}
+            configTabName={configTabName}
+        />
+    )
+}
 
 const Home : React.FC = () => {
 
@@ -38,63 +73,21 @@ const Home : React.FC = () => {
 
     return (
         <div>
-            <Switch>
-                <Route exact path={"/orgs/:orgId/projects/:projectId/configs/:configId/:configTabName"} render={({match})=>
-                    <HomeRedirector
-                        orgId={match.params.orgId}
-                        projectId={match.params.projectId}
-                        configId={match.params.configId}
-                        configTabName={match.params.configTabName}
-                    />
-                }/>
-                <Route exact path={"/orgs/:orgId/projects/:projectId/configs/:configId"} render={({match})=>
-                    <HomeRedirector
-                        orgId={match.params.orgId}
-                        projectId={match.params.projectId}
-                        configId={match.params.configId}
-                    />
-                }/>
-                <Route exact path={"/orgs/:orgId/projects/:projectId"} render={({match}) =>
-                    <HomeRedirector
-                        orgId={match.params.orgId}
-                        projectId={match.params.projectId}
-                    />
-                }/>
-                <Route exact path={"/orgs/:orgId"} render={({match}) =>
-                    <HomeRedirector
-                        orgId={match.params.orgId}
-                    />
-                }/>
-                <Route exact path={"/:orgName"} render={({match}) =>
-                    <HomeOrg orgName={decodeURIComponent(match.params.orgName)}/>
-                }/>
-                <Route exact path={"/:orgName/:projectName"} render={({match}) =>
-                    <HomeProject
-                        orgName={decodeURIComponent(match.params.orgName)}
-                        projectName={decodeURIComponent(match.params.projectName)}
-                    />
-                }/>
-                <Route exact path={"/:orgName/:projectName/:configName"} render={({match}) =>
-                    <HomeConfig
-                        orgName={decodeURIComponent(match.params.orgName)}
-                        projectName={decodeURIComponent(match.params.projectName)}
-                        configName={decodeURIComponent(match.params.configName)}
-                    />
-                }/>
-                <Route exact path={"/:orgName/:projectName/:configName/:configTabName"} render={({match}) =>
-                    <HomeConfig
-                        orgName={decodeURIComponent(match.params.orgName)}
-                        projectName={decodeURIComponent(match.params.projectName)}
-                        configName={decodeURIComponent(match.params.configName)}
-                        configTabName={decodeURIComponent(match.params.configTabName)}
-                    />
-                }/>
-                <Route path="(/)?" render={({match}) =>
+            <Routes>
+                <Route path="orgs/:orgId/projects/:projectId/configs/:configId/:configTabName" element={<RedirectorRoute/>}/>
+                <Route path="orgs/:orgId/projects/:projectId/configs/:configId" element={<RedirectorRoute/>}/>
+                <Route path="orgs/:orgId/projects/:projectId" element={<RedirectorRoute/>}/>
+                <Route path="orgs/:orgId" element={<RedirectorRoute/>}/>
+                <Route path=":orgName" element={<OrgRoute/>}/>
+                <Route path=":orgName/:projectName" element={<ProjectRoute/>}/>
+                <Route path=":orgName/:projectName/:configName" element={<ConfigRoute/>}/>
+                <Route path=":orgName/:projectName/:configName/:configTabName" element={<ConfigRoute/>}/>
+                <Route path="*" element={
                     <SplitView selectedId="" >
                         <RootView />
                     </SplitView>
                 }/>
-            </Switch>
+            </Routes>
         </div>
     )
 }

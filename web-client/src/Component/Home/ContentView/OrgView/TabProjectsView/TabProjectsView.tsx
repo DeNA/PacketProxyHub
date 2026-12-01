@@ -15,9 +15,9 @@
  */
 
 import React, {useState} from "react";
-import {Button} from "@material-ui/core";
+import {Button} from "@mui/material";
 import {Org} from "../../../../../Redux";
-import {Add} from "@material-ui/icons";
+import {Add} from "@mui/icons-material";
 import CreateProjectDialog from "../../../Dialog/Project/CreateProjectDialog";
 import ProjectTable from "./ProjectTable";
 

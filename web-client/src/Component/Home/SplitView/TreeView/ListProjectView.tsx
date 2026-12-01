@@ -16,11 +16,11 @@
 
 import React from "react"
 import {Config, configsSelectors, Project, treeOpenStatesSelectors, treeOpenStateUpdate} from "../../../../Redux";
-import {Collapse, IconButton, List, ListItem} from "@material-ui/core";
-import {Book, KeyboardArrowDown, KeyboardArrowRight} from "@material-ui/icons";
+import {Collapse, IconButton, List, ListItemButton} from "@mui/material";
+import {Book, KeyboardArrowDown, KeyboardArrowRight} from "@mui/icons-material";
 import {useDispatch, useSelector} from "react-redux";
 import ListConfigView from "./ListConfigView";
-import {blue} from "@material-ui/core/colors";
+import {blue} from "@mui/material/colors";
 import {RootState} from "../../../../Redux/store";
 
 interface Props {
@@ -43,8 +43,7 @@ const ListProjectView : React.FC<Props> = ({selectedId, project, onClickProject,
 
     return (
         <div>
-            <ListItem
-                button
+            <ListItemButton
                 selected={project.id === selectedId}
                 style={{display:"flex",justifyContent:"flex-start",alignItems:"center",width:"100%",padding:"2px 2px 0 1.8em"}}
                 onClick={() => { onClickProject(project) }}
@@ -74,7 +73,7 @@ const ListProjectView : React.FC<Props> = ({selectedId, project, onClickProject,
                 }
                 <Book style={{color:blue[500]}}/>
                 <span style={{fontSize:"15px",width:"100%",textAlign:"left",margin:"0 .2em"}}>{project.name}</span>
-            </ListItem>
+            </ListItemButton>
             <Collapse in={configs.length > 0 && openState}>
                 <List disablePadding>
                     {

@@ -16,14 +16,14 @@
 
 import React, {useEffect, useState} from "react"
 import {Config, Org, Project} from "../../../../Redux";
-import {IconButton, Tab, Tabs, Typography} from "@material-ui/core";
-import {Delete, Edit, SettingsApplications} from "@material-ui/icons";
-import {blue, purple} from "@material-ui/core/colors";
+import {IconButton, Tab, Tabs, Typography} from "@mui/material";
+import {Delete, Edit, SettingsApplications} from "@mui/icons-material";
+import {blue, purple} from "@mui/material/colors";
 import TabPacketProxyConfView from "./TabPacketProxyConfView/TabPacketProxyConfView";
 import TabPfConfView from "./TabPfConfView/TabPfConfView";
 import TabMemoView from "./TabMemoView/TabMemoView";
 import {DeleteConfigConfirmDialog, EditConfigDialog} from "../../Dialog";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import TabBinaryView from "./TabBinaryView/TabBinaryView";
 import TabSnapshotView from "./TabSnapshotView/TabSnapshotView";
 import TabFridaScriptView from "./TabFridaScriptView/TabFridaScriptView";
@@ -74,11 +74,11 @@ const ConfigView: React.FC<Props> = ({org, project, config, tab}) => {
     const [openEditDlgState, setOpenEditDlgState] = useState(false)
     const [openDelteDlgState, setOpenDeleteDlgState] = useState(false)
 
-    const history = useHistory()
+    const navigate = useNavigate()
 
     useEffect(() => {
-        history.replace(`/${encodeURIComponent(org.name)}/${encodeURIComponent(project.name)}/${encodeURIComponent(config.name)}/${IndexToTabName(focusTab)}`)
-    }, [history, org, project, config, focusTab, tab])
+        navigate(`/${encodeURIComponent(org.name)}/${encodeURIComponent(project.name)}/${encodeURIComponent(config.name)}/${IndexToTabName(focusTab)}`, {replace: true})
+    }, [navigate, org, project, config, focusTab, tab])
 
     return (
         <div>
@@ -164,10 +164,10 @@ const ConfigView: React.FC<Props> = ({org, project, config, tab}) => {
                 open={openEditDlgState}
                 config={config}
                 onEditDone={(newConfig) => {
-                    history.push(`/orgs/${newConfig.orgId}/projects/${newConfig.projectId}/configs/${newConfig.id}`)
+                    navigate(`/orgs/${newConfig.orgId}/projects/${newConfig.projectId}/configs/${newConfig.id}`)
                 }}
                 onError={() => {
-                    history.push(`/orgs/${config.orgId}/projects/${config.projectId}`)
+                    navigate(`/orgs/${config.orgId}/projects/${config.projectId}`)
                 }}
                 onClose={() => setOpenEditDlgState(false)}
             />
@@ -175,10 +175,10 @@ const ConfigView: React.FC<Props> = ({org, project, config, tab}) => {
                 open={openDelteDlgState}
                 config={config}
                 onDeleteDone={() => {
-                    history.push(`/orgs/${config.orgId}/projects/${config.projectId}`)
+                    navigate(`/orgs/${config.orgId}/projects/${config.projectId}`)
                 }}
                 onError={() => {
-                    history.push(`/orgs/${config.orgId}/projects/${config.projectId}`)
+                    navigate(`/orgs/${config.orgId}/projects/${config.projectId}`)
                 }}
                 onClose={() => setOpenDeleteDlgState(false)}
             />

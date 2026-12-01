@@ -6,62 +6,80 @@ repositories {
     mavenCentral()
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+def jettyVersion = '12.1.15'
+def log4jVersion = '2.26.1'
+
 dependencies {
-    compileOnly 'org.projectlombok:lombok:1.18.16'
-    annotationProcessor 'org.projectlombok:lombok:1.18.16'
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
 
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.4.2'
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation "org.eclipse.jetty:jetty-client:${jettyVersion}"
 
-    implementation 'com.google.guava:guava:29.0-jre'
-    implementation 'org.eclipse.jetty.aggregate:jetty-all:9.4.35.v20201120'
-    implementation 'com.google.inject:guice:5.0.1'
-    implementation 'com.auth0:java-jwt:3.11.0'
-    implementation 'org.apache.commons:commons-lang3:3.11'
+    implementation 'com.google.guava:guava:33.8.0-jre'
+    implementation "org.eclipse.jetty:jetty-server:${jettyVersion}"
+    implementation "org.eclipse.jetty.ee10:jetty-ee10-servlet:${jettyVersion}"
+    implementation "org.eclipse.jetty.ee10:jetty-ee10-servlets:${jettyVersion}"
+    implementation 'com.google.inject:guice:7.0.0'
+    implementation 'com.auth0:java-jwt:4.6.2'
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
     implementation 'commons-collections:commons-collections:3.2.2'
-    implementation 'commons-codec:commons-codec:1.15'
-    implementation 'commons-io:commons-io:2.8.0'
-    implementation 'com.google.code.gson:gson:2.8.6'
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.12.0'
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.0'
-    implementation 'org.mybatis:mybatis:3.5.6'
-    implementation 'org.xerial:sqlite-jdbc:3.32.3.3'
-    implementation 'com.onelogin:java-saml:2.6.0'
-    implementation 'org.glassfish.jersey.core:jersey-client:3.0.0'
-    implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.16.0'
-    implementation 'org.apache.logging.log4j:log4j-core:2.16.0'
-    implementation 'org.apache.logging.log4j:log4j-api:2.16.0'
-    implementation 'com.google.api-client:google-api-client:1.31.5'
-
+    implementation 'commons-codec:commons-codec:1.23.0'
+    implementation 'commons-io:commons-io:2.22.0'
+    implementation 'com.google.code.gson:gson:2.15.0'
+    implementation platform('com.fasterxml.jackson:jackson-bom:2.23.0')
+    implementation 'com.fasterxml.jackson.core:jackson-core'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'org.mybatis:mybatis:3.6.0'
+    implementation 'org.xerial:sqlite-jdbc:3.54.1.0'
+    implementation 'com.onelogin:java-saml:2.9.0'
+    implementation 'org.glassfish.jersey.core:jersey-common:4.0.3'
+    implementation "org.apache.logging.log4j:log4j-slf4j2-impl:${log4jVersion}"
+    implementation "org.apache.logging.log4j:log4j-core:${log4jVersion}"
+    implementation "org.apache.logging.log4j:log4j-api:${log4jVersion}"
+    implementation 'com.google.api-client:google-api-client:2.9.2'
 }
 
 jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    def serviceDir = layout.buildDirectory.dir('META-INF/services')
+    def runtimeCp = configurations.runtimeClasspath
     doFirst {
-        def serviceDir = file("${buildDir}/META-INF/services")
-        serviceDir.deleteDir()
-        serviceDir.mkdirs()
-        for (file in configurations.runtime) {
-            zipTree(file).matching { include 'META-INF/services/*' }.each { f ->
-                new File(serviceDir, f.name) << f.getText("UTF-8") << "\n"
+        def dir = serviceDir.get().asFile
+        dir.deleteDir()
+        dir.mkdirs()
+        runtimeCp.each { file ->
+            if (file.name.endsWith('.jar')) {
+                zipTree(file).matching { include 'META-INF/services/*' }.each { f ->
+                    new File(dir, f.name) << f.getText("UTF-8") << "\n"
+                }
             }
         }
     }
     manifest {
         attributes(
                 'Main-Class': 'com.packetproxyhub.application.App',
-                "Class-Path": configurations.compileClasspath.collect { it.getName() }.join(' ')
+                'Multi-Release': 'true'
         )
     }
     from {
-        configurations.compileClasspath.collect {
+        runtimeCp.collect {
             it.isDirectory() ? it : zipTree(it).matching {
-                exclude "META-INF/**"
+                exclude 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA',
+                        'META-INF/services/**', 'module-info.class', 'META-INF/versions/*/module-info.class'
             }
         }
     }
-    from {
-        fileTree(buildDir).matching {
-            include 'META-INF/services/*'
-        }
+    from(layout.buildDirectory) {
+        include 'META-INF/services/*'
     }
 }
 
@@ -70,6 +88,5 @@ test {
 }
 
 application {
-    // Define the main class for the application.
     mainClass = 'com.packetproxyhub.application.App'
 }
